@@ -1,5 +1,4 @@
-// backend/agents/agent3.js (Verification Executor - Factored Variant)
-import openai from '../utils/openai.js';
+import openai, { model } from '../utils/openai.js';
 
 async function verificationExecutor(questions) {
   const verifications = {};
@@ -7,7 +6,7 @@ async function verificationExecutor(questions) {
   // Factored: Parallel independent calls for each question
   await Promise.all(questions.map(async (question, index) => {
     const response = await openai.chat.completions.create({
-      model: 'gpt-4o',
+      model,
       messages: [
         { role: 'system', content: 'You are a factual assistant. Answer the question accurately and concisely based on knowledge.' },
         { role: 'user', content: question },

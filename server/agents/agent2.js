@@ -1,5 +1,4 @@
-// backend/agents/agent2.js (Verification Planner)
-import openai from '../utils/openai.js';
+import openai, { model } from '../utils/openai.js';
 
 async function verificationPlanner(question, draft) {
   const prompt = `
@@ -7,7 +6,7 @@ Original Question: ${question}
 
 Draft Response: ${draft}
 
-Task: Analyze the draft and generate a list of specific, short verification questions to fact-check the key factual claims. Make questions direct and independent.
+Task: Analyze the draft and generate up to five specific, short verification questions to fact-check the key factual claims. Make questions direct and independent.
 
 Examples:
 - If draft says "Politicians born in NYC: Hillary Clinton, Donald Trump", questions: "Where was Hillary Clinton born?", "Where was Donald Trump born?"
@@ -17,7 +16,7 @@ Output only a numbered list of questions, nothing else.
   `;
 
   const response = await openai.chat.completions.create({
-    model: 'gpt-4o',
+    model,
     messages: [
       { role: 'system', content: 'You are a fact-checking planner.' },
       { role: 'user', content: prompt },
@@ -25,7 +24,7 @@ Output only a numbered list of questions, nothing else.
   });
 
   const questionsText = response.choices[0].message.content.trim();
-  return questionsText.split('\n').map(q => q.replace(/^\d+\.\s*/, '').trim()).filter(q => q);
+  return questionsText.split('\n').map(q => q.replace(/^\d+\.\s*/, '').trim()).filter(Boolean).slice(0, 5);
 }
 
 export default verificationPlanner;

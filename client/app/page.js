@@ -22,9 +22,12 @@ export default function Home() {
         body: JSON.stringify({ message: userMessage }),
       });
       const data = await res.json();
+      if (!res.ok || !data.message) {
+        throw new Error("Verification failed");
+      }
       setMessages((prev) => [...prev, { role: "assistant", content: data.message }]);
     } catch (error) {
-      setMessages((prev) => [...prev, { role: "assistant", content: "Error: Could not reach server" }]);
+      setMessages((prev) => [...prev, { role: "assistant", content: "Verification failed. Please try again later." }]);
     } finally {
       setLoading(false);
     }

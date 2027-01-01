@@ -1,20 +1,13 @@
 import express from 'express'
 import cors from 'cors'
 import chatRoutes from './routes/chat.js'
-const app=express()
 
-// Handle preflight requests
-app.options('*', cors())
+const app = express()
+const port = Number(process.env.PORT ?? 3004)
 
-app.use(cors({
-    origin: '*',
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type']
-}))
+app.use(cors({ methods: ['GET', 'POST', 'OPTIONS'], allowedHeaders: ['Content-Type'] }))
 app.use(express.json())
-app.use('/api',chatRoutes)
+app.get('/health', (_req, res) => res.json({ status: 'ok' }))
+app.use('/api', chatRoutes)
 
-
-app.listen(3004,()=>{
-    console.log('Server is running on port 3004')
-})
+app.listen(port, () => console.log(`Server listening on port ${port}`))

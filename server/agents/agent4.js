@@ -1,5 +1,4 @@
-// backend/agents/agent4.js (Final Response Generator)
-import openai from '../utils/openai.js';
+import openai, { model } from '../utils/openai.js';
 
 async function finalResponseGenerator(originalQuestion, draft, verifications) {
   let verificationsText = '';
@@ -23,7 +22,7 @@ Examples:
   `;
 
   const response = await openai.chat.completions.create({
-    model: 'gpt-4o',
+    model,
     messages: [
       { role: 'system', content: 'You are a response synthesizer.' },
       { role: 'user', content: prompt },
